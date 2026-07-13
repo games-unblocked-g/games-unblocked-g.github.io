@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Hub - Your Ultimate Gaming Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 25%, #16213e 50%, #0f3460 75%, #1a1a3e 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: #00ff88;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .header-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.6), 0 0 60px rgba(255, 0, 136, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .header-subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            color: #00ffff;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 10px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            border: 2px solid #00ff88;
+            border-radius: 50px;
+            font-size: 1em;
+            background: rgba(10, 14, 39, 0.8);
+            color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: rgba(0, 255, 136, 0.5);
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6), inset 0 0 15px rgba(0, 255, 136, 0.2);
+            transform: scale(1.02);
+            border-color: #00ffff;
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            color: white;
+            border: 2px solid #ff0080;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+            font-weight: bold;
+        }
+
+        .search-btn:hover {
+            background: linear-gradient(135deg, #ff8c00, #ff0080);
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.7);
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .category-btn {
+            padding: 12px 24px;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
+        .category-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #00ff88, #00ffff);
+            color: #0a0e27;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+        }
+
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            background: rgba(255, 0, 128, 0.1);
+            color: #ff0080;
+            border: 2px solid #ff0080;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(255, 0, 128, 0.2);
+        }
+
+        .view-btn:hover {
+            background: rgba(255, 0, 128, 0.2);
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+        }
+
+        .view-btn.active {
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            color: white;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.6);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .game-card {
+            position: relative;
+            cursor: pointer;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            min-height: 180px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.5), 0 0 20px rgba(255, 0, 128, 0.3);
+            border-color: #00ff88;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-info-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-card:hover .game-info-overlay {
+            opacity: 1;
+        }
+
+        .game-title {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+            margin-bottom: 8px;
+        }
+
+        .game-category {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ffff;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            border: 1px solid #00ffff;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .game-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .game-tag {
+            display: inline-block;
+            background: rgba(255, 0, 128, 0.2);
+            color: #ff0080;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            border: 1px solid #ff0080;
+        }
+
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .game-item {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 255, 136, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .game-item:hover {
+            background: rgba(0, 255, 136, 0.1);
+            transform: translateX(10px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3), 0 0 15px rgba(255, 0, 128, 0.2);
+            border-color: #00ff88;
+        }
+
+        .game-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            margin-right: 20px;
+            object-fit: cover;
+            border: 2px solid #00ff88;
+        }
+
+        .game-item-info {
+            flex: 1;
+        }
+
+        .game-item-title {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .game-item-category {
+            font-size: 0.9em;
+            color: #00ffff;
+            margin-bottom: 8px;
+        }
+
+        .game-item-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .game-item-tag {
+            display: inline-block;
+            background: rgba(255, 0, 128, 0.2);
+            color: #ff0080;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            border: 1px solid #ff0080;
+        }
+
+        .view-icon {
+            color: #ff0080;
+            font-size: 1.5em;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .game-item:hover .view-icon {
+            opacity: 1;
+            transform: translateX(5px);
+            color: #00ff88;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            color: #00ffff;
+            padding: 30px;
+            opacity: 0.8;
+            font-size: 0.9em;
+            border-top: 2px solid rgba(0, 255, 136, 0.2);
+            margin-top: 50px;
+        }
+
+        .random-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            color: white;
+            border: 2px solid #ff0080;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.6);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .random-btn:hover {
+            background: linear-gradient(135deg, #ff8c00, #ff0080);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 40px rgba(255, 0, 128, 0.8);
+        }
+
+        .panic-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            padding: 12px 24px;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .panic-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5em;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 15px;
+            }
+
+            .random-btn, .panic-btn {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .panic-btn {
+                left: 20px;
+            }
+
+            .game-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .game-item img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .category-filter {
+                gap: 10px;
+            }
+
+            .category-btn {
+                padding: 10px 16px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">🎮 GAME HUB</div>
+            <div class="header-subtitle">Discover and Play 100+ Amazing Games</div>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search for a game...">
+            <button class="search-btn" onclick="searchGames()"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="category-filter">
+            <button class="category-btn active" onclick="filterByCategory('All')">All Games</button>
+            <button class="category-btn" onclick="filterByCategory('Action')">Action</button>
+            <button class="category-btn" onclick="filterByCategory('Sports')">Sports</button>
+            <button class="category-btn" onclick="filterByCategory('Racing')">Racing</button>
+            <button class="category-btn" onclick="filterByCategory('Puzzle')">Puzzle</button>
+            <button class="category-btn" onclick="filterByCategory('Casual')">Casual</button>
+        </div>
+
+        <div class="view-toggle">
+            <button class="view-btn active" onclick="toggleView('grid')"><i class="fas fa-th"></i> Grid View</button>
+            <button class="view-btn" onclick="toggleView('list')"><i class="fas fa-list"></i> List View</button>
+        </div>
+
+        <div id="gridView" class="games-grid"></div>
+        <div id="listView" class="games-list hidden"></div>
+    </div>
+
+    <button class="random-btn" onclick="playRandomGame()" title="Play Random Game"><i class="fas fa-dice"></i></button>
+    <button class="panic-btn" onclick="panicMode()" title="Panic Mode (Press ~)">📚 Study Mode</button>
+
+    <footer>
+        <p>&copy; 2024 Game Hub. All rights reserved. | <a href="#" style="color: #00ffff; text-decoration: none;">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // Games data with categories and tags
+        const gamesData = [
+            { title: "1v1 LOL", href: "https://evanclub.github.io/1v1.lol.html", img: "https://evanclub.github.io/images/1v1.lol.png", category: "Action", tags: ["action", "multiplayer", "shooter"] },
+            { title: "BitLife", href: "https://evanclub.github.io/bitlife.html", img: "https://evanclub.github.io/images/bitlife.png", category: "Casual", tags: ["casual", "simulation", "life"] },
+            { title: "Among Us", href: "https://evanclub.github.io/amongus.html", img: "https://evanclub.github.io/images/amongus.png", category: "Action", tags: ["action", "multiplayer", "strategy"] },
+            { title: "Basketball Stars", href: "https://evanclub.github.io/basketballstars.html", img: "https://evanclub.github.io/images/basketballstars.png", category: "Sports", tags: ["sports", "basketball", "competitive"] },
+            { title: "Basketball Legends", href: "https://evanclub.github.io/basketballlegends.html", img: "https://evanclub.github.io/images/basketballlegends.png", category: "Sports", tags: ["sports", "basketball", "fun"] },
+            { title: "Geometry Dash", href: "https://evanclub.github.io/geometrydash.html", img: "https://evanclub.github.io/images/geometrydash.png", category: "Puzzle", tags: ["puzzle", "rhythm", "challenging"] },
+            { title: "Retro Bowl College", href: "https://evanclub.github.io/retrobowlcollege.html", img: "https://evanclub.github.io/images/retrobowlcollege.png", category: "Sports", tags: ["sports", "football", "retro"] },
+            { title: "Little Alchemy", href: "https://evanclub.github.io/littlealchemy.html", img: "https://evanclub.github.io/images/littlealchemy.png", category: "Puzzle", tags: ["puzzle", "creative", "relaxing"] },
+            { title: "Chrome Dino", href: "https://evanclub.github.io/chromedino.html", img: "https://evanclub.github.io/images/chromedino.png", category: "Casual", tags: ["casual", "retro", "offline"] },
+            { title: "Craft Mine", href: "https://evanclub.github.io/craftmine.html", img: "https://evanclub.github.io/images/craftmine.png", category: "Casual", tags: ["casual", "mining", "building"] },
+            { title: "Eggy Car", href: "https://evanclub.github.io/eggycar.html", img: "https://evanclub.github.io/images/eggycar.png", category: "Racing", tags: ["racing", "casual", "fun"] },
+            { title: "Moto X3M", href: "https://evanclub.github.io/motox3m.html", img: "https://evanclub.github.io/images/motox3m.png", category: "Racing", tags: ["racing", "motorcycle", "action"] },
+            { title: "Moto X3M 2", href: "https://evanclub.github.io/motox3m2.html", img: "https://evanclub.github.io/images/motox3m2.png", category: "Racing", tags: ["racing", "motorcycle", "sequel"] },
+            { title: "Moto X3M 3", href: "https://evanclub.github.io/motox3m3.html", img: "https://evanclub.github.io/images/motox3m3.png", category: "Racing", tags: ["racing", "motorcycle", "challenging"] },
+            { title: "Moto X3M Pool", href: "https://evanclub.github.io/motox3mpool.html", img: "https://evanclub.github.io/images/motox3mpool.png", category: "Racing", tags: ["racing", "motorcycle", "water"] },
+            { title: "Moto X3M Spooky", href: "https://evanclub.github.io/motox3mspooky.html", img: "https://evanclub.github.io/images/motox3mspooky.png", category: "Racing", tags: ["racing", "motorcycle", "halloween"] },
+            { title: "Moto X3M Winter", href: "https://evanclub.github.io/motox3mwinter.html", img: "https://evanclub.github.io/images/motox3mwinter.png", category: "Racing", tags: ["racing", "motorcycle", "winter"] },
+            { title: "Doge Miner", href: "https://evanclub.github.io/dogeminer.html", img: "https://evanclub.github.io/images/dogeminer.png", category: "Casual", tags: ["casual", "mining", "clicker"] },
+            { title: "Drift Boss", href: "https://evanclub.github.io/driftboss.html", img: "https://evanclub.github.io/images/driftboss.png", category: "Racing", tags: ["racing", "drifting", "fun"] },
+            { title: "Ovo", href: "https://evanclub.github.io/ovo.html", img: "https://evanclub.github.io/images/ovo.png", category: "Casual", tags: ["casual", "platformer", "fun"] },
+            { title: "Awesome Tanks", href: "https://evanclub.github.io/awesometanks.html", img: "https://evanclub.github.io/images/awesometanks.png", category: "Action", tags: ["action", "tanks", "shooting"] },
+            { title: "Awesome Tanks 2", href: "https://evanclub.github.io/awesometanks2.html", img: "https://evanclub.github.io/images/awesometanks2.png", category: "Action", tags: ["action", "tanks", "sequel"] },
+            { title: "Flappy Bird", href: "https://evanclub.github.io/flappybird.html", img: "https://evanclub.github.io/images/flappybird.png", category: "Casual", tags: ["casual", "retro", "challenging"] },
+            { title: "Bob The Robber", href: "https://evanclub.github.io/bobtherobber.html", img: "https://evanclub.github.io/images/bobtherobber.png", category: "Action", tags: ["action", "adventure", "stealth"] },
+            { title: "Paper io 2", href: "https://evanclub.github.io/paperio2.html", img: "https://evanclub.github.io/images/paperio2.png", category: "Casual", tags: ["casual", "io", "competitive"] },
+            { title: "Rabbit Samurai", href: "https://evanclub.github.io/rabbitsamurai.html", img: "https://evanclub.github.io/images/rabbitsamurai.png", category: "Action", tags: ["action", "platformer", "fun"] },
+            { title: "Burrito Bison", href: "https://evanclub.github.io/burritobison.html", img: "https://evanclub.github.io/images/burritobison.png", category: "Action", tags: ["action", "adventure", "fun"] },
+            { title: "Sky Block", href: "https://evanclub.github.io/skyblock.html", img: "https://evanclub.github.io/images/skyblock.png", category: "Casual", tags: ["casual", "building", "minecraft"] },
+            { title: "Slope", href: "https://evanclub.github.io/slope.html", img: "https://evanclub.github.io/images/slope.png", category: "Casual", tags: ["casual", "racing", "challenging"] },
+            { title: "Slope 2", href: "https://evanclub.github.io/slope2.html", img: "https://evanclub.github.io/images/slope2.png", category: "Casual", tags: ["casual", "racing", "sequel"] },
+            { title: "Snake io", href: "https://evanclub.github.io/snakeio.html", img: "https://evanclub.github.io/images/snakeio.png", category: "Casual", tags: ["casual", "io", "classic"] },
+            { title: "Space is Key", href: "https://evanclub.github.io/spaceiskey.html", img: "https://evanclub.github.io/images/spaceiskey.png", category: "Casual", tags: ["casual", "platformer", "challenging"] },
+            { title: "Bad Ice Cream 2", href: "https://evanclub.github.io/badicecream2.html", img: "https://evanclub.github.io/images/badicecream2.png", category: "Casual", tags: ["casual", "platformer", "fun"] },
+            { title: "Bad Piggies", href: "https://evanclub.github.io/badpiggies.html", img: "https://evanclub.github.io/images/badpiggies.png", category: "Puzzle", tags: ["puzzle", "physics", "fun"] },
+            { title: "Breaking the Bank", href: "https://evanclub.github.io/breakingthebank.html", img: "https://evanclub.github.io/images/breakingthebank.png", category: "Action", tags: ["action", "adventure", "heist"] },
+            { title: "Cube Field", href: "https://evanclub.github.io/cubefield.html", img: "https://evanclub.github.io/images/cubefield.png", category: "Casual", tags: ["casual", "racing", "challenging"] },
+            { title: "Crossy Road", href: "https://evanclub.github.io/crossyroad.html", img: "https://evanclub.github.io/images/crossyroad.png", category: "Casual", tags: ["casual", "platformer", "fun"] },
+            { title: "Cut the Rope", href: "https://evanclub.github.io/cuttherope.html", img: "https://evanclub.github.io/images/cuttherope.png", category: "Puzzle", tags: ["puzzle", "physics", "fun"] },
+            { title: "Deal or No Deal", href: "https://evanclub.github.io/dealornodeal.html", img: "https://evanclub.github.io/images/dealornodeal.png", category: "Casual", tags: ["casual", "game show", "luck"] },
+            { title: "Geometry Rash", href: "https://evanclub.github.io/geometryrash.html", img: "https://evanclub.github.io/images/geometryrash.png", category: "Puzzle", tags: ["puzzle", "rhythm", "challenging"] },
+            { title: "Gold Digger FRVR", href: "https://evanclub.github.io/golddiggerfrvr.html", img: "https://evanclub.github.io/images/golddiggerfrvr.png", category: "Casual", tags: ["casual", "mining", "fun"] },
+            { title: "Helix Jump", href: "https://evanclub.github.io/helixjump.html", img: "https://evanclub.github.io/images/helixjump.png", category: "Puzzle", tags: ["puzzle", "challenging", "fun"] },
+            { title: "Hex GL", href: "https://evanclub.github.io/hexgl.html", img: "https://evanclub.github.io/images/hexgl.png", category: "Racing", tags: ["racing", "futuristic", "fast"] },
+            { title: "Hextris", href: "https://evanclub.github.io/hextris.html", img: "https://evanclub.github.io/images/hextris.png", category: "Puzzle", tags: ["puzzle", "tetris", "challenging"] },
+            { title: "Idle Breakout", href: "https://evanclub.github.io/idlebreakout.html", img: "https://evanclub.github.io/images/idlebreakout.png", category: "Casual", tags: ["casual", "breakout", "idle"] },
+            { title: "Just Fall LOL", href: "https://evanclub.github.io/justfalllol.html", img: "https://evanclub.github.io/images/justfalllol.png", category: "Casual", tags: ["casual", "falling", "fun"] },
+            { title: "Knife Hit", href: "https://evanclub.github.io/knifehit.html", img: "https://evanclub.github.io/images/knifehit.png", category: "Action", tags: ["action", "knife", "challenging"] },
+            { title: "Super 64 Mario", href: "https://evanclub.github.io/super64mario.html", img: "https://evanclub.github.io/images/super64mario.png", category: "Casual", tags: ["casual", "platformer", "retro"] },
+            { title: "N GON", href: "https://evanclub.github.io/ngon.html", img: "https://evanclub.github.io/images/ngon.png", category: "Casual", tags: ["casual", "platformer", "fun"] },
+            { title: "Pacman", href: "https://evanclub.github.io/pacman.html", img: "https://evanclub.github.io/images/pacman.png", category: "Casual", tags: ["casual", "classic", "retro"] },
+            { title: "Rocket League", href: "https://evanclub.github.io/rocketleague.html", img: "https://evanclub.github.io/images/rocketleague.png", category: "Sports", tags: ["sports", "soccer", "competitive"] },
+            { title: "Rooftop Snipers", href: "https://evanclub.github.io/rooftopsnipers.html", img: "https://evanclub.github.io/images/rooftopsnipers.png", category: "Action", tags: ["action", "shooting", "multiplayer"] },
+            { title: "Rooftop Snipers 2", href: "https://evanclub.github.io/rooftopsnipers2.html", img: "https://evanclub.github.io/images/rooftopsnipers2.png", category: "Action", tags: ["action", "shooting", "sequel"] },
+            { title: "Skibidi Toilet", href: "https://evanclub.github.io/skibiditoilet.html", img: "https://evanclub.github.io/images/skibiditoilet.png", category: "Action", tags: ["action", "funny", "meme"] },
+            { title: "Snow Rider 3D", href: "https://evanclub.github.io/snowrider3d.html", img: "https://evanclub.github.io/images/snowrider3d.png", category: "Racing", tags: ["racing", "winter", "3d"] },
+            { title: "Space Bar Clicker", href: "https://evanclub.github.io/spacebarclicker.html", img: "https://evanclub.github.io/images/spacebarclicker.png", category: "Casual", tags: ["casual", "clicker", "fun"] },
+            { title: "Spank the Monkey", href: "https://evanclub.github.io/spankthemonkey.html", img: "https://evanclub.github.io/images/spankthemonkey.png", category: "Action", tags: ["action", "funny", "fun"] },
+            { title: "Stack", href: "https://evanclub.github.io/stack.html", img: "https://evanclub.github.io/images/stack.png", category: "Puzzle", tags: ["puzzle", "stacking", "challenging"] },
+            { title: "Sprinter", href: "https://evanclub.github.io/sprinter.html", img: "https://evanclub.github.io/images/sprinter.png", category: "Sports", tags: ["sports", "running", "fun"] },
+            { title: "Stealing the Diamond", href: "https://evanclub.github.io/stealingthediamond.html", img: "https://evanclub.github.io/images/stealingthediamond.png", category: "Action", tags: ["action", "adventure", "heist"] },
+            { title: "Stickman Hook", href: "https://evanclub.github.io/stickmanhook.html", img: "https://evanclub.github.io/images/stickmanhook.png", category: "Action", tags: ["action", "platformer", "fun"] },
+            { title: "Tetris", href: "https://evanclub.github.io/tetris.html", img: "https://evanclub.github.io/images/tetris.png", category: "Puzzle", tags: ["puzzle", "classic", "challenging"] },
+            { title: "The Impossible Quiz", href: "https://evanclub.github.io/theimpossiblequiz.html", img: "https://evanclub.github.io/images/theimpossiblequiz.png", category: "Puzzle", tags: ["puzzle", "trivia", "challenging"] },
+            { title: "Tiny Fishing", href: "https://evanclub.github.io/tinyfishing.html", img: "https://evanclub.github.io/images/tinyfishing.png", category: "Casual", tags: ["casual", "fishing", "relaxing"] },
+            { title: "Cannon Basketball 4", href: "https://evanclub.github.io/cannonbasketball4.html", img: "https://evanclub.github.io/images/cannonbasketball4.png", category: "Sports", tags: ["sports", "basketball", "fun"] },
+            { title: "2048 Cupcakes", href: "https://evanclub.github.io/2048cupcakes.html", img: "https://evanclub.github.io/images/2048cupcakes.png", category: "Puzzle", tags: ["puzzle", "2048", "fun"] },
+            { title: "Defend the Tank", href: "https://evanclub.github.io/defendthetank.html", img: "https://evanclub.github.io/images/defendthetank.png", category: "Action", tags: ["action", "defense", "shooting"] },
+            { title: "Big Red Button", href: "https://evanclub.github.io/bigredbutton.html", img: "https://evanclub.github.io/images/bigredbutton.png", category: "Casual", tags: ["casual", "button", "fun"] },
+            { title: "Google Snake", href: "https://evanclub.github.io/googlesnake.html", img: "https://evanclub.github.io/images/googlesnake.png", category: "Casual", tags: ["casual", "snake", "classic"] },
+            { title: "Meme 2048", href: "https://evanclub.github.io/meme2048.html", img: "https://evanclub.github.io/images/meme2048.png", category: "Puzzle", tags: ["puzzle", "2048", "meme"] },
+            { title: "Mini Golf Master", href: "https://evanclub.github.io/minigolfmaster.html", img: "https://evanclub.github.io/images/minigolfmaster.png", category: "Sports", tags: ["sports", "golf", "fun"] },
+            { title: "Papery Planes", href: "https://evanclub.github.io/paperplanes.html", img: "https://evanclub.github.io/images/paperplanes.png", category: "Casual", tags: ["casual", "paper", "fun"] },
+            { title: "Rolly Vortex", href: "https://evanclub.github.io/rollyvortex.html", img: "https://evanclub.github.io/images/rollyvortex.png", category: "Racing", tags: ["racing", "rolling", "challenging"] },
+            { title: "Snow Battle io", href: "https://evanclub.github.io/snowbattleio.html", img: "https://evanclub.github.io/images/snowbattleio.png", category: "Casual", tags: ["casual", "io", "winter"] },
+            { title: "Meme Sound Board", href: "https://evanclub.github.io/memesoundboard.html", img: "https://evanclub.github.io/images/memesoundboard.png", category: "Casual", tags: ["casual", "sound", "meme"] },
+            { title: "Minecraft", href: "https://evanclub.github.io/minecraft.html", img: "https://evanclub.github.io/images/minecraft.png", category: "Casual", tags: ["casual", "building", "creative"] },
+            { title: "2048", href: "https://evanclub.github.io/2048.html", img: "https://evanclub.github.io/images/2048.png", category: "Puzzle", tags: ["puzzle", "2048", "classic"] },
+            { title: "Clicker Heroes", href: "https://evanclub.github.io/clickerheroes.html", img: "https://evanclub.github.io/images/clickerheroes.png", category: "Casual", tags: ["casual", "clicker", "idle"] },
+            { title: "Core Ball", href: "https://evanclub.github.io/coreball.html", img: "https://evanclub.github.io/images/coreball.png", category: "Puzzle", tags: ["puzzle", "ball", "challenging"] },
+            { title: "Dune", href: "https://evanclub.github.io/dune.html", img: "https://evanclub.github.io/images/dune.png", category: "Casual", tags: ["casual", "adventure", "fun"] },
+            { title: "Dadish", href: "https://evanclub.github.io/dadish.html", img: "https://evanclub.github.io/images/dadish.png", category: "Casual", tags: ["casual", "platformer", "fun"] },
+            { title: "Dadish 2", href: "https://evanclub.github.io/dadish2.html", img: "https://evanclub.github.io/images/dadish2.png", category: "Casual", tags: ["casual", "platformer", "sequel"] }
+        ];
+
+        let filteredGames = [...gamesData];
+        let currentView = 'grid';
+        let currentCategory = 'All';
+
+        // Initialize the page
+        function init() {
+            renderGames();
+            document.getElementById('searchInput').addEventListener('keypress', handleKeyPress);
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            if (category === 'All') {
+                filteredGames = [...gamesData];
+            } else {
+                filteredGames = gamesData.filter(game => game.category === category);
+            }
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderGames();
+        }
+
+        // Render games in grid view
+        function renderGames() {
+            if (currentView === 'grid') {
+                renderGridView();
+            } else {
+                renderListView();
+            }
+        }
+
+        function renderGridView() {
+            const gridContainer = document.getElementById('gridView');
+            gridContainer.innerHTML = '';
+
+            filteredGames.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.style.backgroundImage = `url('${game.img}')`;
+                card.onclick = () => window.open(game.href, '_blank');
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'game-info-overlay';
+                
+                const title = document.createElement('div');
+                title.className = 'game-title';
+                title.textContent = game.title;
+                
+                const categoryTag = document.createElement('div');
+                categoryTag.className = 'game-category';
+                categoryTag.textContent = game.category;
+                
+                const tagsContainer = document.createElement('div');
+                tagsContainer.className = 'game-tags';
+                game.tags.forEach(tag => {
+                    const tagEl = document.createElement('span');
+                    tagEl.className = 'game-tag';
+                    tagEl.textContent = tag;
+                    tagsContainer.appendChild(tagEl);
+                });
+                
+                overlay.appendChild(title);
+                overlay.appendChild(categoryTag);
+                overlay.appendChild(tagsContainer);
+                card.appendChild(overlay);
+                gridContainer.appendChild(card);
+            });
+        }
+
+        function renderListView() {
+            const listContainer = document.getElementById('listView');
+            listContainer.innerHTML = '';
+
+            filteredGames.forEach(game => {
+                const item = document.createElement('div');
+                item.className = 'game-item';
+                item.onclick = () => window.open(game.href, '_blank');
+                
+                let tagsHTML = game.tags.map(tag => `<span class="game-item-tag">${tag}</span>`).join('');
+                
+                item.innerHTML = `
+                    <img src="${game.img}" alt="${game.title}">
+                    <div class="game-item-info">
+                        <div class="game-item-title">${game.title}</div>
+                        <div class="game-item-category">📁 ${game.category}</div>
+                        <div class="game-item-tags">
+                            ${tagsHTML}
+                        </div>
+                    </div>
+                    <div class="view-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                `;
+                
+                listContainer.appendChild(item);
+            });
+        }
+
+        // Toggle between grid and list view
+        function toggleView(view) {
+            currentView = view;
+            
+            document.getElementById('gridView').classList.toggle('hidden', view !== 'grid');
+            document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+            
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.view-btn').classList.add('active');
+            
+            renderGames();
+        }
+
+        // Search functionality
+        function searchGames() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (currentCategory === 'All') {
+                filteredGames = gamesData.filter(game => 
+                    game.title.toLowerCase().includes(query)
+                );
+            } else {
+                filteredGames = gamesData.filter(game => 
+                    game.category === currentCategory && game.title.toLowerCase().includes(query)
+                );
+            }
+            renderGames();
+        }
+
+        function handleKeyPress(event) {
+            if (event.keyCode === 13) {
+                searchGames();
+            }
+        }
+
+        // Play random game
+        function playRandomGame() {
+            if (filteredGames.length > 0) {
+                const randomGame = filteredGames[Math.floor(Math.random() * filteredGames.length)];
+                window.open(randomGame.href, '_blank');
+            }
+        }
+
+        // Panic mode - changes page to study screen
+        function panicMode() {
+            document.body.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; height: 100vh; background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%); font-family: Arial, sans-serif;">
+                    <div style="text-align: center; color: white;">
+                        <h1 style="color: #00ff88; font-size: 3em; margin-bottom: 20px; text-shadow: 0 0 20px rgba(0, 255, 136, 0.6);">📚 Study Materials</h1>
+                        <p style="color: #00ffff; font-size: 1.2em; margin-bottom: 30px;">Calculus Textbook - Chapter 5: Integration</p>
+                        <div style="background: rgba(0, 255, 136, 0.1); padding: 40px; border-radius: 10px; max-width: 600px; text-align: left; border: 2px solid #00ff88;">
+                            <h2 style="color: #00ff88;">Key Concepts</h2>
+                            <ul style="color: #00ffff; line-height: 1.8;">
+                                <li>Fundamental Theorem of Calculus</li>
+                                <li>Integration by Parts</li>
+                                <li>Substitution Methods</li>
+                                <li>Definite and Indefinite Integrals</li>
+                            </ul>
+                        </div>
+                        <button onclick="location.reload()" style="margin-top: 30px; padding: 12px 30px; background: linear-gradient(135deg, #00ff88, #00ffff); color: #0a0e27; border: none; border-radius: 25px; cursor: pointer; font-size: 1em; font-weight: bold; box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);">Back to Games</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Keyboard shortcut for panic mode
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '~' || e.key === '`') {
+                e.preventDefault();
+                panicMode();
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
